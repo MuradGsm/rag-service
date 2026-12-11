@@ -92,11 +92,32 @@ def search(question: str, top_k: int = 3) -> list[tuple[int, str, float]]:
             (question_vector, top_k),
         ).fetchall()
 
-def main():
+
+def interactive_search() -> None:
+    while True:
+        try:
+            question = input("Введите вопрос (пустая строка для выхода): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+
+        if not question:
+            break
+
+        for id_, content, distance in search(question):
+            print(f"ID: {id_} | Distance: {distance:.4f}")
+            print(content)
+            print("-----------------------------")
+
+
+def main() -> None:
     if "index" in sys.argv:
         index_documents()
-        print("Document indexsing")
+        print("Documents indexed")
         return
+
+    interactive_search()
+
 
 if __name__ == "__main__":
     main()
