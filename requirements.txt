@@ -1,0 +1,4 @@
+openai
+pgvector
+psycopg[binary]
+python-dotenv 
