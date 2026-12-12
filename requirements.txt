@@ -2,3 +2,5 @@ openai
 pgvector
 psycopg[binary]
 python-dotenv 
+langchain 
+langchain-openai
