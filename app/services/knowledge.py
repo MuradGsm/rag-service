@@ -11,4 +11,6 @@ def search(db: Session, question: str, top_k: int = 3):
 
 def get_context(db: Session, question: str) -> str:
     rows = search(db, question)
-    return "\n\n".join(content for _doc_id, content, _score in rows)
+    return "\n\n".join(
+        f"[id={doc_id}]\n{content}" for doc_id, content, _score in rows
+    )

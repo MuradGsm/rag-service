@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     embedding_model_url: str = "https://integrate.api.nvidia.com/v1"
     embbeding_demension: int = 768
     database_url: str
+    max_distance: float = 0.7
 
     model_config = SettingsConfigDict(
         env_file= BASE_DIR / ".env", 
